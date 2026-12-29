@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #03050a;
+    color: #e0f2fe;
+    font-family: var(--font-sans-ui);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif-display);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans-ui);
+}
+
+/* Safe area padding utilities */
+.safe-area-container {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+/* Soft radial vignette behind text to guarantee crisp legibility over fireworks */
+.text-readability-scrim {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 5, 12, 0.72) 0%,
+    rgba(3, 5, 12, 0.45) 52%,
+    rgba(3, 5, 12, 0) 80%
+  );
+}
+
+/* Twinkling star animations */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: var(--star-min-opacity, 0.2);
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: var(--star-max-opacity, 0.95);
+    transform: scale(1.15);
+  }
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes blue-blink {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.75);
+  }
+  35% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  65% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+}
+
+.blue-star-blink {
+  animation: blue-blink var(--twinkle-duration, 2.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Drifting cloud layers */
+@keyframes drift-slow {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    transform: translate3d(8%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+
+@keyframes drift-reverse {
+  0% {
+    transform: translate3d(10%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10%, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(10%, 0, 0);
+  }
+}
+
+.cloud-drift-1 {
+  animation: drift-slow 46s ease-in-out infinite;
+}
+
+.cloud-drift-2 {
+  animation: drift-reverse 58s ease-in-out infinite;
+}
+
+.cloud-drift-3 {
+  animation: drift-slow 72s ease-in-out infinite reverse;
+}
+
+/* Subtle cursor blink for typing effect */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  animation: cursor-blink 0.9s infinite;
+}
+
+.font-script { font-family: 'Great Vibes', 'Cormorant Garamond', cursive; }
+
+.gold-text {
+  background: linear-gradient(100deg, #fde68a 0%, #fff7ed 25%, #f9a8d4 50%, #fff7ed 75%, #fde68a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+.letter-card {
+  background: linear-gradient(165deg, rgba(255,255,255,0.09), rgba(15,23,42,0.6));
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes shoot {
+  0% { opacity: 0; transform: rotate(24deg) translateX(0); }
+  2% { opacity: 1; }
+  11% { opacity: 0; transform: rotate(24deg) translateX(340px); }
+  100% { opacity: 0; transform: rotate(24deg) translateX(340px); }
+}
+.shooting-star {
+  position: absolute; width: 90px; height: 1.5px; opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff);
+  animation: shoot 9s ease-in infinite;
+}
+
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(8px); }
+  40% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-18px); }
+}
+.steam { animation: steam 2.8s ease-in-out infinite; }
